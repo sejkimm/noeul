@@ -86,7 +86,7 @@ Web:
 
 `@1` follows the latest 1.x release. Use `@1.0.0` to pin one version.
 
-`noeul.js` is optional. It highlights the table-of-contents link of the section being read.
+`noeul.js` is optional. It highlights the table-of-contents link of the section being read, and adds a copy button to every `<pre>` block. Skip a block with `<pre data-no-copy>`, or the whole page with `<body data-no-copy>`.
 
 The theme follows the OS. Force it with `<html data-theme="light|dark">`.
 
