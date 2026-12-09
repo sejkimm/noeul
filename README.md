@@ -12,7 +12,19 @@
 
 ## Changelog
 
+- v1.1.0: pi, Claude Desktop and zsh themes, zsh-syntax-highlighting styles, a copy button for code blocks and the ink figure style on the web
 - v1.0.0: Initial release
+
+## Principles
+
+Every port follows these, and so does anything built on Noeul.
+
+- Words say what a control does. No disclosure triangles, chevrons or folder icons: a `<details>` reads Show or Hide.
+- Navigation is laid out in full, never folded away. Folding is only for what an author chose to tuck into a `<details>`.
+- Text is never cut short with an ellipsis. It wraps, or gets the room it needs.
+- Values are separated with commas or words, never a middle dot.
+- No em dashes in text.
+- Motion is short and quiet, and stops under `prefers-reduced-motion`.
 
 ## Install
 
@@ -89,6 +101,24 @@ Web:
 `noeul.js` is optional. It highlights the table-of-contents link of the section being read, and adds a copy button to every `<pre>` block. Skip a block with `<pre data-no-copy>`, or the whole page with `<body data-no-copy>`.
 
 Figures drawn black on white, such as paper-style SVGs or matplotlib plots, take the theme's colors inside `<figure class="ink">`.
+
+The `<header>` that holds the `<h1>` is the document header. Around the title it takes a kicker (a path or category, links allowed), a subtitle, a lead and a one-sentence byline, then an optional metadata `<dl>`:
+
+```html
+<header>
+  <p class="kicker"><a href="/notes/">Notes</a> / <a href="/notes/philosophy/">Philosophy</a></p>
+  <h1>Title</h1>
+  <p class="subtitle">Subtitle</p>
+  <p class="lead">What the document is about, in a sentence or two.</p>
+  <p class="byline">Written 2026-08-20, updated 2026-12-09</p>
+</header>
+```
+
+A heading's permalink goes inside it, last: `<h2 id="x">Title <a class="header-anchor" href="#x">#</a></h2>` (markdown-it-anchor's `linkInsideHeader`). It shows on hover or focus.
+
+`<details>` has no triangle. Its `<summary>` is followed by Show or Hide; change the words with `--disclosure-show` and `--disclosure-hide`.
+
+`<dialog>` and `<div class="card">` are flat cards: the page's ground, a 1px border, no shadow.
 
 The theme follows the OS. Force it with `<html data-theme="light|dark">`.
 
