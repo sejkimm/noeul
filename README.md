@@ -10,23 +10,6 @@
 | pi | ![pi, a session with a tool call and a Markdown reply in the light theme](docs/screenshots/pi-light.png) | ![pi, a session with a tool call and a Markdown reply in the dark theme](docs/screenshots/pi-dark.png) |
 | Web | ![noeul.css, a markdown document in the light theme](docs/screenshots/css-light.png) | ![noeul.css, a markdown document in the dark theme](docs/screenshots/css-dark.png) |
 
-## Changelog
-
-- v2.0.0: Document header, heading anchors, a worded `<details>`, cards, en dash list markers, a rail table of contents for `<nav class="toc">` and `noeul.init()`. The section being read is marked at the bottom of the page too. Breaking: a plain top-level `<nav>` no longer moves into the margin, and only `nav.toc` links are marked
-- v1.1.0: pi, Claude Desktop and zsh themes, zsh-syntax-highlighting styles, a copy button for code blocks and the ink figure style on the web
-- v1.0.0: Initial release
-
-## Principles
-
-Every port follows these, and so does anything built on Noeul.
-
-- Words say what a control does. No disclosure triangles, chevrons or folder icons: a `<details>` reads Show or Hide.
-- Navigation is laid out in full, never folded away. Folding is only for what an author chose to tuck into a `<details>`.
-- Text is never cut short with an ellipsis. It wraps, or gets the room it needs.
-- Values are separated with commas or words, never a middle dot.
-- No em dashes in text.
-- Motion is short and quiet, and stops under `prefers-reduced-motion`.
-
 ## Install
 
 Neovim (0.10+, `termguicolors` required) with lazy.nvim:
@@ -96,48 +79,6 @@ Web:
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sejkimm/noeul@2/web/noeul.css">
 <script src="https://cdn.jsdelivr.net/gh/sejkimm/noeul@2/web/noeul.js" defer></script>
 ```
-
-`@2` follows the latest 2.x release. Use `@2.0.0` to pin one version.
-
-`noeul.js` is optional. It draws the table of contents and marks the section being read, and adds a copy button to every `<pre>` block. Skip a block with `<pre data-no-copy>`, or the whole page with `<body data-no-copy>`. Content added after the page loads needs `noeul.init()`, which is safe to call again.
-
-The table of contents is a list of links in `<nav class="toc">`. Nest a list for the level below:
-
-```html
-<nav class="toc" aria-label="Contents">
-  <ol>
-    <li><a href="#">Title</a></li>
-    <li><a href="#intro">Introduction</a>
-      <ol><li><a href="#scope">Scope</a></li></ol>
-    </li>
-    <li><a href="#notes">Notes</a></li>
-  </ol>
-</nav>
-```
-
-On screens 82rem and wider it moves into the left margin, where `noeul.js` draws it as a rail: a line the height of the screen with a tick where each entry falls in the page, and a thicker stretch for the part on screen. The names show while the page scrolls or the pointer is on it. Two levels show on the rail. `href="#"` is the top of the page, and an entry can point at any id, such as the footnotes'. Narrower screens show no contents, so the page starts with the text. Print keeps the plain list.
-
-Figures drawn black on white, such as paper-style SVGs or matplotlib plots, take the theme's colors inside `<figure class="ink">`.
-
-The `<header>` that holds the `<h1>` is the document header. Around the title it takes a kicker (a path or category, links allowed), a subtitle, a lead and a one-sentence byline, then an optional metadata `<dl>`:
-
-```html
-<header>
-  <p class="kicker"><a href="/notes/">Notes</a> / <a href="/notes/philosophy/">Philosophy</a></p>
-  <h1>Title</h1>
-  <p class="subtitle">Subtitle</p>
-  <p class="lead">What the document is about, in a sentence or two.</p>
-  <p class="byline">Written 2026-08-20, updated 2026-12-09</p>
-</header>
-```
-
-A heading's permalink goes inside it, last: `<h2 id="x">Title <a class="header-anchor" href="#x">#</a></h2>` (markdown-it-anchor's `linkInsideHeader`). It shows on hover or focus.
-
-`<details>` has no triangle. Its `<summary>` is followed by Show or Hide; change the words with `--disclosure-show` and `--disclosure-hide`.
-
-`<dialog>` and `<div class="card">` are flat cards: the page's ground, a 1px border, no shadow.
-
-The theme follows the OS. Force it with `<html data-theme="light|dark">`.
 
 ## License
 
