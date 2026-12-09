@@ -12,6 +12,7 @@
 
 ## Changelog
 
+- v2.0.0: Document header, heading anchors, a worded `<details>`, cards, en dash list markers, a rail table of contents for `<nav class="toc">` and `noeul.init()`. The section being read is marked at the bottom of the page too. Breaking: a plain top-level `<nav>` no longer moves into the margin, and only `nav.toc` links are marked
 - v1.1.0: pi, Claude Desktop and zsh themes, zsh-syntax-highlighting styles, a copy button for code blocks and the ink figure style on the web
 - v1.0.0: Initial release
 
@@ -92,13 +93,29 @@ New sessions start in the theme. `/cc-theme-noeul` puts it back on and `/cc-them
 Web:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sejkimm/noeul@1/web/noeul.css">
-<script src="https://cdn.jsdelivr.net/gh/sejkimm/noeul@1/web/noeul.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sejkimm/noeul@2/web/noeul.css">
+<script src="https://cdn.jsdelivr.net/gh/sejkimm/noeul@2/web/noeul.js" defer></script>
 ```
 
-`@1` follows the latest 1.x release. Use `@1.0.0` to pin one version.
+`@2` follows the latest 2.x release. Use `@2.0.0` to pin one version.
 
-`noeul.js` is optional. It highlights the table-of-contents link of the section being read, and adds a copy button to every `<pre>` block. Skip a block with `<pre data-no-copy>`, or the whole page with `<body data-no-copy>`.
+`noeul.js` is optional. It draws the table of contents and marks the section being read, and adds a copy button to every `<pre>` block. Skip a block with `<pre data-no-copy>`, or the whole page with `<body data-no-copy>`. Content added after the page loads needs `noeul.init()`, which is safe to call again.
+
+The table of contents is a list of links in `<nav class="toc">`. Nest a list for the level below:
+
+```html
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#">Title</a></li>
+    <li><a href="#intro">Introduction</a>
+      <ol><li><a href="#scope">Scope</a></li></ol>
+    </li>
+    <li><a href="#notes">Notes</a></li>
+  </ol>
+</nav>
+```
+
+On screens 82rem and wider it moves into the left margin, where `noeul.js` draws it as a rail: a line the height of the screen with a tick where each entry falls in the page, and a thicker stretch for the part on screen. The names show while the page scrolls or the pointer is on it. Two levels show on the rail. `href="#"` is the top of the page, and an entry can point at any id, such as the footnotes'. Narrower screens show no contents, so the page starts with the text. Print keeps the plain list.
 
 Figures drawn black on white, such as paper-style SVGs or matplotlib plots, take the theme's colors inside `<figure class="ink">`.
 

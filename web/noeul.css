@@ -284,24 +284,48 @@ nav li li a { color: var(--tx2); }
 nav a:hover { color: var(--ax1); }
 nav a[aria-current] { color: var(--ax1); font-weight: 600; }
 
-/* Side table of contents: a top-level <nav> moves into the left margin on wide screens */
+/* Side table of contents: <nav class="toc"><ol>…</ol></nav> moves into the left margin on wide screens.
+   noeul.js draws it as a rail: a 1px line the height of the screen, a tick per entry at the place its
+   target falls in the page, a thicker stretch for the part on screen, and the names beside the ticks,
+   shown while the page scrolls or the pointer or focus is on it. Two levels show; deeper ones do not.
+   It belongs to the screen, not the text: the line keeps 2rem from the window's edge, and no more than
+   52rem from the middle on very wide screens; the names fill the room up to 4rem before the text.
+   Narrower screens have no room beside the text, so the page starts with the text and no contents. */
+@media screen and (width < 82rem) { nav.toc { display: none; } }
 @media screen and (min-width: 82rem) {
-  body > nav {
+  nav.toc {
+    --toc-edge: max(2rem, calc(50vw - 52rem));
     position: fixed;
-    inset-block-start: 3rem;
-    inset-inline-start: calc(50vw - var(--measure) / 2 - 18rem);
-    inline-size: 15rem;
-    max-block-size: calc(100vh - 6rem);
+    inset-block: 3rem;
+    inset-inline-start: var(--toc-edge);
+    inline-size: calc(50vw - var(--measure) / 2 - 4rem - var(--toc-edge));
     overflow-y: auto;
     font-size: 0.875em;
   }
-  body > nav > :is(h2, h3) {
+  nav.toc > :is(h2, h3) {
     margin-block: 0 0.75rem;
     color: var(--tx3);
     font-size: 0.8125rem;
     font-weight: 600;
   }
+
+  nav.noeul-toc { overflow: visible; }
+  .noeul-toc > :not(ol, ul, .noeul-rail) { display: none; }
+  .noeul-rail { position: absolute; inset: 0; border-inline-start: 1px solid var(--ui2); pointer-events: none; }
+  .noeul-view { position: absolute; inset-inline-start: -2px; inline-size: 3px; border-radius: 2px; background: var(--ui3); }
+  .noeul-tick { position: absolute; inset-inline-start: -3px; inline-size: 5px; block-size: 1px; background: var(--ui3); }
+  .noeul-tick.sub { inset-inline-start: -2px; inline-size: 3px; }
+  /* the names lie over the line in a layer of their own, which scrolls when they do not all fit */
+  .noeul-toc > :is(ol, ul) { position: absolute; inset: 0; margin: 0; overflow-y: auto; scrollbar-width: none; transition: opacity 1s ease; }
+  .noeul-toc li > :is(ol, ul) { margin: 0; padding: 0; border: 0; }
+  .noeul-toc li li li { display: none; }
+  .noeul-toc a { position: absolute; inset-inline: 0; padding-inline-start: 0.875rem; color: var(--tx3); font-size: 0.8125rem; line-height: 1.35; }
+  .noeul-toc li li a { padding-inline-start: 1.625rem; }
+  .noeul-toc a:hover, .noeul-toc a[aria-current] { color: var(--ax1); }
+  /* noeul.js sets the names' opacity as the page scrolls; the pointer or focus on the column wins */
+  .noeul-toc:is(:hover, :focus-within) > :is(ol, ul) { opacity: 1 !important; transition: opacity 0.15s !important; }
 }
+@media (prefers-reduced-motion: reduce) { .noeul-toc > :is(ol, ul) { transition: none !important; } }
 
 /* Footnotes (Pandoc, markdown-it) */
 .footnotes {
